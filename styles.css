@@ -1,0 +1,235 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+}
+
+/* tsParticles container */
+#tsparticles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Music Controls */
+#musicControls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+#musicControls button {
+    background: #ff4081;
+    color: #fff;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+#hero {
+    position: relative;
+    height: 100vh;
+    background: url("./images/hero.jpg") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+/* Cinematic Overlay */
+#hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.7),
+        rgba(0, 0, 0, 0.4),
+        rgba(0, 0, 0, 0.8)
+    );
+    z-index: 1;
+}
+
+#hero h1 {
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+    z-index: 2;
+    animation: fadeUp 2s ease forwards;
+}
+
+#hero p {
+    font-size: 1.4rem;
+    margin-top: 10px;
+    opacity: 0.9;
+    z-index: 2;
+    animation: fadeUp 3s ease forwards;
+}
+
+#hero button {
+    margin-top: 25px;
+    padding: 14px 35px;
+    font-size: 18px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff4d88, #ff1a75);
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 77, 136, 0.8);
+    transition: 0.4s ease;
+    z-index: 2;
+}
+
+#hero button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(255, 77, 136, 1);
+}
+
+/* GALLERY SECTION */
+#gallery {
+    padding: 60px 0;  /* removed side padding */
+    text-align: center;
+}
+
+#gallery h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+/* HORIZONTAL SLIDER */
+.carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 0;   /* important fix */
+}
+
+/* Make sure first image starts fully visible */
+.carousel img:first-child {
+    margin-left: 20px;
+}
+
+/* Scrollbar Styling */
+.carousel::-webkit-scrollbar {
+    height: 8px;
+}
+
+.carousel::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #ff4d88, #ff1a75);
+    border-radius: 10px;
+}
+
+.carousel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Images */
+.carousel img {
+    min-width: 250px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.carousel img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(255, 77, 136, 0.8);
+}
+
+/* LIGHTBOX */
+#lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1002;
+}
+
+.lightbox-content {
+    text-align: center;
+    animation: zoomIn 0.25s ease-in-out;
+}
+
+#lightbox-img {
+    width: 80%;
+    max-width: 900px;
+    border-radius: 12px;
+}
+
+#photoTrack {
+    margin-top: 12px;
+    width: 80%;
+}
+
+.close-btn {
+    margin-top: 12px;
+    padding: 10px 22px;
+    background: #ff4081;
+    color: #fff;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* ANIMATIONS */
+@keyframes zoomIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slowZoom {
+    from { background-size: 100%; }
+    to { background-size: 110%; }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 50%;
+    user-select: none;
+}
+
+.arrow:hover {
+    background: rgba(255, 64, 129, 0.8);
+}
+
+.arrow.left {
+    left: 30px;
+}
+
+.arrow.right {
+    right: 30px;
+}

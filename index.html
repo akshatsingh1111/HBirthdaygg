@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Gungun (GG) ❤️</title>
+
+    <!-- tsParticles library -->
+    <script src="https://cdn.jsdelivr.net/npm/[email protected]/tsparticles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/[email protected]/tsparticles.shape.heart.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Particle Background -->
+<div id="tsparticles"></div>
+
+<!-- Music Player Controls -->
+<div id="musicControls">
+    <button onclick="toggleMainMusic()">🎵 Play / Pause Background Song</button>
+</div>
+
+<audio id="mainTrack" src="./images/paro.mp3"></audio>
+
+<section id="hero">
+    <div class="overlay"></div>
+    <h1>Happy Birthday, Gungun (GG) ❤️</h1>
+    <p>Every moment with you is magical ✨</p>
+    <button onclick="scrollToGallery()">See Our Moments 📸</button>
+</section>
+
+<section id="gallery">
+    <h2>Our Memories</h2>
+    <div class="carousel">
+        <img src="./images/photo1.jpg" alt="Photo 1" onclick="openLightbox(this, 'song1.mp3')">
+        <img src="./images/photo2.jpg" alt="Photo 2" onclick="openLightbox(this, 'song2.mp3')">
+        <img src="./images/photo3.jpg" alt="Photo 3" onclick="openLightbox(this, 'song3.mp3')">
+        <img src="./images/photo4.jpg" alt="photo 4" onclick="openLightbox(this, 'song4.mp3')">
+        <img src="./images/photo5.jpg" alt="photo 5" onclick="openLightbox(this, 'song5.mp3')">
+    </div>
+</section>
+
+<div id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+        <img id="lightbox-img" src="">
+        <audio id="photoTrack" controls autoplay></audio>
+        <button class="close-btn" onclick="closeLightbox()">✕ Close</button>
+    </div>
+</div>
+
+<!-- Confetti canvas -->
+<div id="confettiCanvas"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
